@@ -25,6 +25,7 @@ Name it in the task (`/handoff`, `/cuda`) when you want it for one session. Skil
 | `commit` | The user asked for a commit |
 | `commit-message` | The user asked for the message only |
 | `small-commits` | The work should land as a series of focused commits |
+| `no-git-mutations` | The session may edit files and must not write git state |
 | `doc-drift` | You need a read-only check that living docs still match the code |
 | `explain` | You are writing docs, comments, or README prose |
 | `contract` | A signature, flag, printed line, file format, or wire layout changes |
@@ -41,6 +42,7 @@ Name it in the task (`/handoff`, `/cuda`) when you want it for one session. Skil
 Typical sets:
 
 - End a session: `handoff`, and `verify` if you are stating what passed.
+- Edit or review with git left untouched: `no-git-mutations`.
 - Land a feature: `small-commits` or `commit`, plus `test`, plus `explain` when a doc moves.
 - Wrong number: `bugfix` and `numerics`. Add `cuda` or `python` for the language.
 - New GPU path: `cuda`, `numerics`, `test`. Add `benchmark` only when timing is the question.
@@ -55,6 +57,7 @@ These are the portable rules. The project copies still have the paths, the comma
 | `handoff` | ueshm handoff, SpecKit handoff documents, Glass current-handoff |
 | `onboard` | ueshm onboard |
 | `commit`, `commit-message` | ueshm commit skills, GravNav commit messages |
+| `no-git-mutations` | GravNav and SpecKit no-git-mutations commands |
 | `small-commits` | ueshm small commits |
 | `doc-drift` | ueshm doc drift and the docs-sync ownership table |
 | `verify` | ueshm "ctest does not start Unreal", Glass definition of done |
