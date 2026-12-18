@@ -21,6 +21,7 @@ Name it in the task (`/handoff`, `/cuda`) when you want it for one session. Skil
 | --- | --- |
 | `onboard` | You need the map of a repo and nothing changed yet |
 | `handoff` | The session ends, the context is full, or someone else will continue |
+| `parent-subagents` | A large task should split across a parent and sub-agents |
 | `verify` | You are about to call a change done |
 | `commit` | The user asked for a commit |
 | `commit-message` | The user asked for the message only |
@@ -42,6 +43,7 @@ Name it in the task (`/handoff`, `/cuda`) when you want it for one session. Skil
 Typical sets:
 
 - End a session: `handoff`, and `verify` if you are stating what passed.
+- Large build with sub-agents: `parent-subagents`. Add `handoff` when the brief lives in the repo, and `small-commits` when the user asked for the series.
 - Edit or review with git left untouched: `no-git-mutations`.
 - Land a feature: `small-commits` or `commit`, plus `test`, plus `explain` when a doc moves.
 - Wrong number: `bugfix` and `numerics`. Add `cuda` or `python` for the language.
@@ -55,6 +57,7 @@ These are the portable rules. The project copies still have the paths, the comma
 | Skill | Comes from |
 | --- | --- |
 | `handoff` | ueshm handoff, SpecKit handoff documents, Glass current-handoff |
+| `parent-subagents` | A long port on one trunk: parallel reads, one writer, a probe, a measurable done check |
 | `onboard` | ueshm onboard |
 | `commit`, `commit-message` | ueshm commit skills, GravNav commit messages |
 | `no-git-mutations` | GravNav and SpecKit no-git-mutations commands |
@@ -81,7 +84,7 @@ These are the portable rules. The project copies still have the paths, the comma
 | F# grammar TDD | Tied to that parser's corpus and scripts |
 | VHDL, the static sites | No repeated agent procedure to extract |
 | License headers, dependency boards | Organization policy in the repo that has it |
-| Multi-agent autorun | GravNav's phase runner, not a portable step |
+| Multi-agent autorun | GravNav's phase runner stays in that repo. The portable split is `parent-subagents` |
 | Security review, PR split, CI diagnosis, editor automation | Covered by Cursor's own skills |
 
 Worth adding later, after the workflow has shown up in more than one repo: shell-script changes (`shell-utils`), packaging a library, and a second GPU backend beside CUDA (Metal shows up in Glass, and it does not have a portable procedure yet).
